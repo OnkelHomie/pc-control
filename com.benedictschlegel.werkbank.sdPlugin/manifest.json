@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "Werkbank",
+  "Version": "0.1.0.0",
+  "Author": "Benedict Schlegel",
+  "UUID": "com.benedictschlegel.werkbank",
+  "Description": "Fenster oben, Deckkraft, Desktops, wach halten und gespeicherte Anordnungen.",
+  "Category": "Werkbank",
+  "CategoryIcon": "imgs/zeichen",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "7.1" },
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Nodejs": { "Version": "20" },
+  "Actions": [
+    {
+      "Name": "Fenster",
+      "UUID": "com.benedictschlegel.werkbank.fenster",
+      "Icon": "imgs/zeichen",
+      "Tooltip": "Vorderstes Fenster oben halten, abdunkeln oder Klicks durchlassen",
+      "PropertyInspectorPath": "ui/fenster.html",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "imgs/taste" }]
+    },
+    {
+      "Name": "Desktop",
+      "UUID": "com.benedictschlegel.werkbank.desktop",
+      "Icon": "imgs/zeichen",
+      "Tooltip": "Virtuellen Desktop öffnen, schließen oder die anderen schließen",
+      "PropertyInspectorPath": "ui/desktop.html",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "imgs/taste" }]
+    },
+    {
+      "Name": "Wach",
+      "UUID": "com.benedictschlegel.werkbank.wach",
+      "Icon": "imgs/zeichen",
+      "Tooltip": "PC und Bildschirm wach halten, nochmal drücken hebt es auf",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "imgs/taste" }]
+    },
+    {
+      "Name": "Auswerfen",
+      "UUID": "com.benedictschlegel.werkbank.auswerfen",
+      "Icon": "imgs/zeichen",
+      "Tooltip": "USB-Stick oder CD-Laufwerk auswerfen",
+      "PropertyInspectorPath": "ui/auswerfen.html",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "imgs/taste" }]
+    },
+    {
+      "Name": "Apps aktualisieren",
+      "UUID": "com.benedictschlegel.werkbank.aktualisieren",
+      "Icon": "imgs/zeichen",
+      "Tooltip": "Zweimal drücken, dann aktualisiert winget alle Apps",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "imgs/taste" }]
+    },
+    {
+      "Name": "Bühne",
+      "UUID": "com.benedictschlegel.werkbank.buehne",
+      "Icon": "imgs/zeichen",
+      "Tooltip": "Fensteranordnung merken oder wiederherstellen",
+      "PropertyInspectorPath": "ui/buehne.html",
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "States": [{ "Image": "imgs/taste" }]
+    }
+  ]
+}

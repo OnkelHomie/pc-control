@@ -1,0 +1,30 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><style>
+body{background:#1b1d22;color:#e8eaef;font:13px "Segoe UI",sans-serif;margin:0;padding:14px 16px}
+label{display:block;margin:14px 0 6px;color:#9aa3b5;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+input,select{width:100%;box-sizing:border-box;background:#2a2e36;color:#fff;border:1px solid #3d4450;border-radius:8px;padding:8px 10px}
+p{color:#9aa3b5;line-height:1.45}
+</style>
+<label for="n">Name der Anordnung</label>
+<input id="n" maxlength="24" placeholder="z. B. Code">
+<label for="art">Was die Taste macht</label>
+<select id="art">
+  <option value="stellen">Anordnung wiederherstellen</option>
+  <option value="merken">Anordnung jetzt merken</option>
+</select>
+<p>Gespeichert wird, welches Programm wo liegt. Stellen schiebt die noch offenen Fenster dorthin zurück.</p>
+<script>
+let ws, uuid, wahl = {};
+const $ = (x) => document.getElementById(x);
+const send = (o) => ws.send(JSON.stringify(o));
+const speichern = () => { wahl = { name: $('n').value, art: $('art').value }; send({ event: 'setSettings', context: uuid, payload: wahl }); };
+$('n').oninput = speichern;
+$('art').onchange = speichern;
+window.connectElgatoStreamDeckSocket = (port, id, reg, _info, akt) => {
+  uuid = id;
+  wahl = JSON.parse(akt).payload.settings || {};
+  $('n').value = wahl.name || '';
+  $('art').value = wahl.art || 'stellen';
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => send({ event: reg, uuid });
+};
+</script></html>

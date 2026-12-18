@@ -1,0 +1,47 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><style>
+body{background:#1b1d22;color:#e8eaef;font:13px "Segoe UI",sans-serif;margin:0;padding:14px 16px}
+label{display:block;margin:14px 0 6px;color:#9aa3b5;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+select{width:100%;box-sizing:border-box;background:#2a2e36;color:#fff;border:1px solid #3d4450;border-radius:8px;padding:8px 10px}
+input[type=range]{width:100%;accent-color:#4da3ff}
+.zeile{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.zeile label{margin:0}
+.zeile b{color:#fff;font-size:14px}
+p{color:#9aa3b5;line-height:1.45}
+</style>
+<label for="art">Was die Taste macht</label>
+<select id="art">
+  <option value="oben">Fenster immer oben</option>
+  <option value="deckkraft">Deckkraft</option>
+  <option value="durch">Klick geht durch</option>
+</select>
+<div class="zeile"><label for="d">Deckkraft</label><b id="v">80 %</b></div>
+<input id="d" type="range" min="20" max="100" value="80">
+<p id="h">Wirkt auf das Fenster, das gerade vorn ist.</p>
+<script>
+let ws, uuid, wahl = {};
+const $ = (x) => document.getElementById(x);
+const send = (o) => ws.send(JSON.stringify(o));
+function malen() {
+  $('art').value = wahl.art || 'oben';
+  $('d').value = wahl.deckkraft || 80;
+  $('v').textContent = $('d').value + ' %';
+  $('d').disabled = ($('art').value === 'oben');
+  $('h').textContent = $('art').value === 'durch'
+    ? 'Ein zweiter Druck hebt das Durchklicken wieder auf.'
+    : 'Wirkt auf das Fenster, das gerade vorn ist.';
+}
+const speichern = () => {
+  wahl = { art: $('art').value, deckkraft: Number($('d').value) };
+  send({ event: 'setSettings', context: uuid, payload: wahl });
+  malen();
+};
+$('art').onchange = speichern;
+$('d').oninput = speichern;
+window.connectElgatoStreamDeckSocket = (port, id, reg, _info, akt) => {
+  uuid = id;
+  wahl = JSON.parse(akt).payload.settings || {};
+  malen();
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => send({ event: reg, uuid });
+};
+</script></html>

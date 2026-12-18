@@ -1,0 +1,27 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><style>
+body{background:#1b1d22;color:#e8eaef;font:13px "Segoe UI",sans-serif;margin:0;padding:14px 16px}
+label{display:block;margin:14px 0 6px;color:#9aa3b5;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+select{width:100%;box-sizing:border-box;background:#2a2e36;color:#fff;border:1px solid #3d4450;border-radius:8px;padding:8px 10px}
+p{color:#9aa3b5;line-height:1.45}
+</style>
+<label for="art">Was die Taste macht</label>
+<select id="art">
+  <option value="neu">Neuen Desktop öffnen und hinwechseln</option>
+  <option value="zu">Diesen Desktop schließen</option>
+  <option value="andere">Alle anderen Desktops schließen</option>
+</select>
+<p>Windows-Kurzbefehle. Programme bleiben offen und wandern auf den Desktop, der übrig bleibt.</p>
+<script>
+let ws, uuid, wahl = {};
+const $ = (x) => document.getElementById(x);
+const send = (o) => ws.send(JSON.stringify(o));
+const speichern = () => { wahl = { art: $('art').value }; send({ event: 'setSettings', context: uuid, payload: wahl }); };
+$('art').onchange = speichern;
+window.connectElgatoStreamDeckSocket = (port, id, reg, _info, akt) => {
+  uuid = id;
+  wahl = JSON.parse(akt).payload.settings || {};
+  $('art').value = wahl.art || 'neu';
+  ws = new WebSocket('ws://127.0.0.1:' + port);
+  ws.onopen = () => send({ event: reg, uuid });
+};
+</script></html>
