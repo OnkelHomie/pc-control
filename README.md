@@ -10,7 +10,9 @@ Stream Deck 7.1 oder neuer, Windows 10 oder neuer, nur Tasten.
 
 ## Installieren
 
-`installieren.bat` und den Ordner `com.benedictschlegel.pccontrol.sdPlugin` gemeinsam auf den PC legen, die bat starten. Sie kopiert das Plugin und startet Stream Deck neu. Die Tasten liegen unter **PC Control**.
+Im Release [v0.2.0](https://github.com/OnkelHomie/pc-control/releases/tag/v0.2.0) die Datei `com.benedictschlegel.pccontrol.streamDeckPlugin` laden und doppelklicken. Die Tasten liegen unter **PC Control**.
+
+Wer aus dem Quellcode baut, legt `installieren.bat` und den Ordner `com.benedictschlegel.pccontrol.sdPlugin` nebeneinander und startet die bat.
 
 ## Tasten
 
