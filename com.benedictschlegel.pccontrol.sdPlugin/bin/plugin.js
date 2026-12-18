@@ -32664,7 +32664,7 @@ var esc2 = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 var alsBild = (svg) => "data:image/svg+xml," + encodeURIComponent(svg);
 function kachel(icon, text, farbe = BLAU, an = false) {
   const gr = text.length > 12 ? 16 : text.length > 9 ? 18 : 20;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b202c"/><stop offset="1" stop-color="#0c0f15"/></linearGradient></defs><rect width="144" height="144" fill="url(#g)"/><rect x="33" y="16" width="78" height="78" rx="22" fill="${farbe}" fill-opacity="${an ? 1 : 0.18}"/><g transform="translate(48 31) scale(2)"><path d="${icon}" fill="${an ? "#12151c" : farbe}"/></g><text x="72" y="124" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="${gr}" font-weight="700" fill="#ffffff">${esc2(text)}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b202c"/><stop offset="1" stop-color="#0c0f15"/></linearGradient></defs><rect width="144" height="144" fill="url(#g)"/><rect x="33" y="16" width="78" height="78" rx="22" fill="${farbe}" fill-opacity="${an ? 1 : 0.18}"/><g transform="translate(48 31) scale(2)"><path d="${icon}" fill="${an ? "#12151c" : farbe}"/></g><text x="72" y="124" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="${gr}" font-weight="700" fill="#ffffff">${esc2(text)}</text></svg>`;
 }
 var fensterOben = () => kachel(import_js.mdiPin, "Oben");
 var fensterDeckkraft = (prozent) => kachel(import_js.mdiCircleOpacity, `${prozent} %`);
@@ -32748,8 +32748,8 @@ function zuege(gespeichert, live, monitore) {
 // src/plugin.ts
 var HIER = dirname(fileURLToPath(import.meta.url));
 var SKRIPT = join2(HIER, "werk.ps1");
-var ID = "com.benedictschlegel.werkbank";
-var DATEN = join2(process.env.APPDATA ?? ".", "Werkbank");
+var ID = "com.benedictschlegel.pccontrol";
+var DATEN = join2(process.env.APPDATA ?? ".", "PC Control");
 var WACH_PID = join2(DATEN, "wach.pid");
 var FEHLER = {
   "kein-fenster": "kein Fenster",

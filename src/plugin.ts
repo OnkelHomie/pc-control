@@ -18,8 +18,8 @@ type Taste = {
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SKRIPT = join(HIER, 'werk.ps1');
-const ID = 'com.benedictschlegel.werkbank';
-const DATEN = join(process.env.APPDATA ?? '.', 'Werkbank');
+const ID = 'com.benedictschlegel.pccontrol';
+const DATEN = join(process.env.APPDATA ?? '.', 'PC Control');
 const WACH_PID = join(DATEN, 'wach.pid');
 
 type Antwort = { ok?: boolean; fehler?: string; hinweis?: string; fenster?: LiveFenster[]; monitore?: Monitor[]; detail?: string };

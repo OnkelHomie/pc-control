@@ -1,8 +1,8 @@
 @echo off
 setlocal
-rem Kopiert die Werkbank in Stream Deck und startet die App neu.
-set "QUELLE=%~dp0com.benedictschlegel.werkbank.sdPlugin"
-set "ZIEL=%APPDATA%\Elgato\StreamDeck\Plugins\com.benedictschlegel.werkbank.sdPlugin"
+rem Kopiert PC Control in Stream Deck und startet die App neu.
+set "QUELLE=%~dp0com.benedictschlegel.pccontrol.sdPlugin"
+set "ZIEL=%APPDATA%\Elgato\StreamDeck\Plugins\com.benedictschlegel.pccontrol.sdPlugin"
 if not exist "%QUELLE%\bin\plugin.js" (
   echo Die Datei plugin.js fehlt. Im Projektordner npm test ausfuehren.
   exit /b 1
@@ -18,4 +18,4 @@ if errorlevel 1 (
 set "SD=%ProgramFiles%\Elgato\StreamDeck\StreamDeck.exe"
 if not exist "%SD%" set "SD=%ProgramFiles(x86)%\Elgato\StreamDeck\StreamDeck.exe"
 if exist "%SD%" start "" "%SD%"
-echo Werkbank ist installiert. Die Tasten liegen in der Kategorie Werkbank.
+echo PC Control ist installiert. Die Tasten liegen in der Kategorie PC Control.

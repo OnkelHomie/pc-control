@@ -43,7 +43,7 @@ test('Desktops rechts dann links schließen', () => {
 });
 
 test('Fenster ohne Titel oder die Leiste bleiben draußen', () => {
-	assert.equal(behalten('Cursor', 'Werkbank', 800, 600), true);
+	assert.equal(behalten('Cursor', 'PC Control', 800, 600), true);
 	assert.equal(behalten('Cursor', '  ', 800, 600), false);
 	assert.equal(behalten('SearchHost', 'Suche', 800, 600), false);
 	assert.equal(behalten('StreamDeck', 'Stream Deck', 800, 600), false);

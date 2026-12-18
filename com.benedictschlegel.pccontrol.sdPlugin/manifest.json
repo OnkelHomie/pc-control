@@ -1,11 +1,11 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
-  "Name": "Werkbank",
-  "Version": "0.1.0.0",
+  "Name": "PC Control",
+  "Version": "0.2.0.0",
   "Author": "Benedict Schlegel",
-  "UUID": "com.benedictschlegel.werkbank",
+  "UUID": "com.benedictschlegel.pccontrol",
   "Description": "Fenster oben, Deckkraft, Desktops, wach halten und gespeicherte Anordnungen.",
-  "Category": "Werkbank",
+  "Category": "PC Control",
   "CategoryIcon": "imgs/zeichen",
   "Icon": "imgs/plugin",
   "CodePath": "bin/plugin.js",
@@ -16,7 +16,7 @@
   "Actions": [
     {
       "Name": "Fenster",
-      "UUID": "com.benedictschlegel.werkbank.fenster",
+      "UUID": "com.benedictschlegel.pccontrol.fenster",
       "Icon": "imgs/zeichen",
       "Tooltip": "Vorderstes Fenster oben halten, abdunkeln oder Klicks durchlassen",
       "PropertyInspectorPath": "ui/fenster.html",
@@ -26,7 +26,7 @@
     },
     {
       "Name": "Desktop",
-      "UUID": "com.benedictschlegel.werkbank.desktop",
+      "UUID": "com.benedictschlegel.pccontrol.desktop",
       "Icon": "imgs/zeichen",
       "Tooltip": "Virtuellen Desktop öffnen, schließen oder die anderen schließen",
       "PropertyInspectorPath": "ui/desktop.html",
@@ -36,7 +36,7 @@
     },
     {
       "Name": "Wach",
-      "UUID": "com.benedictschlegel.werkbank.wach",
+      "UUID": "com.benedictschlegel.pccontrol.wach",
       "Icon": "imgs/zeichen",
       "Tooltip": "PC und Bildschirm wach halten, nochmal drücken hebt es auf",
       "Controllers": ["Keypad"],
@@ -45,7 +45,7 @@
     },
     {
       "Name": "Auswerfen",
-      "UUID": "com.benedictschlegel.werkbank.auswerfen",
+      "UUID": "com.benedictschlegel.pccontrol.auswerfen",
       "Icon": "imgs/zeichen",
       "Tooltip": "USB-Stick oder CD-Laufwerk auswerfen",
       "PropertyInspectorPath": "ui/auswerfen.html",
@@ -55,7 +55,7 @@
     },
     {
       "Name": "Apps aktualisieren",
-      "UUID": "com.benedictschlegel.werkbank.aktualisieren",
+      "UUID": "com.benedictschlegel.pccontrol.aktualisieren",
       "Icon": "imgs/zeichen",
       "Tooltip": "Zweimal drücken, dann aktualisiert winget alle Apps",
       "Controllers": ["Keypad"],
@@ -64,7 +64,7 @@
     },
     {
       "Name": "Bühne",
-      "UUID": "com.benedictschlegel.werkbank.buehne",
+      "UUID": "com.benedictschlegel.pccontrol.buehne",
       "Icon": "imgs/zeichen",
       "Tooltip": "Fensteranordnung merken oder wiederherstellen",
       "PropertyInspectorPath": "ui/buehne.html",

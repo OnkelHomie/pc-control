@@ -12,7 +12,7 @@ export const alsBild = (svg: string) => 'data:image/svg+xml,' + encodeURICompone
 
 export function kachel(icon: string, text: string, farbe = BLAU, an = false): string {
 	const gr = text.length > 12 ? 16 : text.length > 9 ? 18 : 20;
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b202c"/><stop offset="1" stop-color="#0c0f15"/></linearGradient></defs><rect width="144" height="144" fill="url(#g)"/><rect x="33" y="16" width="78" height="78" rx="22" fill="${farbe}" fill-opacity="${an ? 1 : 0.18}"/><g transform="translate(48 31) scale(2)"><path d="${icon}" fill="${an ? '#12151c' : farbe}"/></g><text x="72" y="124" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="${gr}" font-weight="700" fill="#ffffff">${esc(text)}</text></svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b202c"/><stop offset="1" stop-color="#0c0f15"/></linearGradient></defs><rect width="144" height="144" fill="url(#g)"/><rect x="33" y="16" width="78" height="78" rx="22" fill="${farbe}" fill-opacity="${an ? 1 : 0.18}"/><g transform="translate(48 31) scale(2)"><path d="${icon}" fill="${an ? '#12151c' : farbe}"/></g><text x="72" y="124" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="${gr}" font-weight="700" fill="#ffffff">${esc(text)}</text></svg>`;
 }
 
 export const fensterOben = () => kachel(mdiPin, 'Oben');

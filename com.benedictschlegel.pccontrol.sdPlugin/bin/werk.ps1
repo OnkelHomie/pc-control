@@ -1,4 +1,4 @@
-# Werkbank: Fenster, Desktops, Wachhalten, Auswerfen. Aufruf: werk.ps1 <befehl> [argument]
+# PC Control: Fenster, Desktops, Wachhalten, Auswerfen. Aufruf: werk.ps1 <befehl> [argument]
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 
